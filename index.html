@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Suivez vos revenus et dépenses sur une année dans un tableau de bord local.">
+  <title>Annual Budget Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">€</span><span>Annual Budget Tracker</span></div>
+      <span class="local-badge">Stockage local</span>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro">
+      <div>
+        <p class="eyebrow">Finances personnelles</p>
+        <h1>Mon budget annuel</h1>
+        <p class="muted">Visualisez vos revenus, vos dépenses et votre solde.</p>
+      </div>
+      <div class="year-picker" aria-label="Année affichée">
+        <button id="prev-year" type="button" aria-label="Année précédente">‹</button>
+        <strong id="year-label" aria-live="polite"></strong>
+        <button id="next-year" type="button" aria-label="Année suivante">›</button>
+      </div>
+    </section>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section aria-label="Résumé annuel" class="stats">
+      <article class="stat income"><span>Revenus</span><strong id="total-income">0 €</strong></article>
+      <article class="stat expense"><span>Dépenses</span><strong id="total-expense">0 €</strong></article>
+      <article class="stat balance"><span>Solde</span><strong id="total-balance">0 €</strong></article>
+    </section>
+    <section class="panel budget-panel" aria-labelledby="budget-heading">
+      <div>
+        <h2 id="budget-heading">Plafond annuel des dépenses</h2>
+        <p id="budget-summary" class="muted">Aucun plafond défini.</p>
+      </div>
+      <form id="budget-form" class="budget-form">
+        <label for="budget-amount">Montant en euros</label>
+        <div class="inline">
+          <input id="budget-amount" type="number" min="0.01" max="999999999" step="0.01" placeholder="Ex. 24 000">
+          <button class="secondary" type="submit">Enregistrer</button>
+          <button id="clear-budget" class="text-button" type="button">Retirer</button>
+        </div>
+      </form>
+      <div class="budget-progress">
+        <progress id="budget-progress" max="100" value="0" aria-label="Part du plafond utilisée" hidden></progress>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="chart-heading">
+      <div class="section-heading">
+        <div><h2 id="chart-heading">Évolution mensuelle</h2><p class="muted">Comparaison des revenus et dépenses en euros.</p></div>
+        <div class="legend"><span><i class="dot income-dot"></i>Revenus</span><span><i class="dot expense-dot"></i>Dépenses</span></div>
+      </div>
+      <div id="chart" class="chart" aria-hidden="true"></div>
+      <details class="chart-details"><summary>Voir les montants par mois</summary>
+        <div class="table-scroll"><table><thead><tr><th>Mois</th><th>Revenus</th><th>Dépenses</th></tr></thead><tbody id="monthly-rows"></tbody></table></div>
+      </details>
+    </section>
+    <section class="panel" aria-labelledby="entry-heading">
+      <h2 id="entry-heading">Ajouter une opération</h2>
+      <form id="entry-form" class="entry-form">
+        <div><label for="entry-type">Type</label><select id="entry-type"><option value="expense">Dépense</option><option value="income">Revenu</option></select></div>
+        <div><label for="entry-date">Date</label><input id="entry-date" type="date" min="1900-01-01" max="2100-12-31" required></div>
+        <div><label for="entry-category">Catégorie</label><select id="entry-category" required></select></div>
+        <div><label for="entry-amount">Montant en euros</label><input id="entry-amount" type="number" min="0.01" max="999999999" step="0.01" required placeholder="Ex. 42,50"></div>
+        <div class="description-field"><label for="entry-description">Description</label><input id="entry-description" maxlength="120" required placeholder="Ex. Courses"></div>
+        <div class="form-actions"><button id="save-entry" type="submit">Ajouter</button><button id="cancel-edit" class="secondary" type="button" hidden>Annuler</button></div>
+      </form>
+    </section>
+    <section class="panel" aria-labelledby="entries-heading">
+      <div class="section-heading">
+        <div><h2 id="entries-heading">Opérations</h2><p id="entry-count" class="muted"></p></div>
+        <label class="filter">Afficher <select id="entry-filter"><option value="all">Tout</option><option value="income">Revenus</option><option value="expense">Dépenses</option></select></label>
+      </div>
+      <p id="empty-state" class="empty">Aucune opération pour cette sélection.</p>
+      <div class="table-scroll" id="entries-table" hidden>
+        <table><thead><tr><th>Date</th><th>Description</th><th>Catégorie</th><th>Montant</th><th>Actions</th></tr></thead><tbody id="entry-rows"></tbody></table>
+      </div>
+    </section>
+  </main>
+  <footer class="shell">Les données sont enregistrées dans ce navigateur. Elles ne sont pas synchronisées entre appareils. · Licence MIT</footer>
+</body>
+</html>
